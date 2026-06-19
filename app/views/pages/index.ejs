@@ -1,33 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tech Digital</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Digital</title>
 </head>
 <body>
-
-    <form action="/classificar" method="post">
-
-        <label for="idade">Digite sua idade:</label> <br>
-        <input type="text" name="idade" id="idade" value="<%= valores.idade %>"> <br>
-        <button type="submit">Classificar</button>
-
-    </form>
-    <%
-
-        if(retorno){
-            %>
-            <h2>Categoria: <%= retorno.categoria %></h2>
-            <%
-        }else{
-            %>
-            <h2>Não temos retorno</h2>
-            <%
-        }
-
-
-    %>
-
+<h1>Cadastro de Cliente</h1>
+<form action="/classificar" method="post">
+<label for="nome">Digite seu nome completo:</label><br>
+<input type="text" name="nome" id="nome" value="<%= valores.nome %>">
+<br><br>
+<label for="cpf">Digite seu CPF:</label><br>
+<input type="text" name="cpf" id="cpf" value="<%= valores.cpf %>">
+<br><br>
+<label for="valorVenda">Digite o valor total das vendas:</label><br>
+<input type="text" name="valorVenda" id="valorVenda" value="<%= valores.valorVenda %>">
+<br><br>
+<button type="submit">Enviar</button>
+</form>
+<hr>
+<% if(erros){ %>
+<h2>Erros encontrados:</h2>
+<ul>
+<% erros.forEach(function(erro){ %>
+<li><%= erro.msg %></li>
+<% }) %>
+</ul>
+<% } %>
+<% if(retorno){ %>
+<h2>Resultado do Cadastro</h2>
+<p>
+<strong>Nome:</strong>
+<%= retorno.nome %>
+</p>
+<p>
+<strong>CPF:</strong>
+<%= retorno.cpf %>
+</p>
+<p>
+<strong>Valor da Venda:</strong>
+           R$ <%= retorno.valorVenda %>
+</p>
+<p>
+<strong>Percentual da Comissão:</strong>
+<%= retorno.percentual %>%
+</p>
+<p>
+<strong>Valor da Comissão:</strong>
+           R$ <%= retorno.valorComissao %>
+</p>
+<% } else { %>
+<h2>Não temos retorno</h2>
+<% } %>
 </body>
 </html>
